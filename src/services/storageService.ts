@@ -1,11 +1,17 @@
-import type { AppSettings, RegisteredVoucher } from '../types/voucher';
+import type { AppSettings, RegisteredVoucher, ThemeMode } from '../types/voucher';
 
 const SETTINGS_KEY = 'comproscan_peru_settings_v1';
 const VOUCHERS_KEY = 'comproscan_peru_vouchers_v1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
   defaultMarginPercent: 30,
+  theme: 'system',
 };
+
+function normalizeTheme(value: unknown): ThemeMode {
+  if (value === 'light' || value === 'dark' || value === 'system') return value;
+  return 'system';
+}
 
 export function loadSettings(): AppSettings {
   try {
@@ -17,6 +23,7 @@ export function loadSettings(): AppSettings {
         typeof parsed.defaultMarginPercent === 'number' && Number.isFinite(parsed.defaultMarginPercent)
           ? parsed.defaultMarginPercent
           : 30,
+      theme: normalizeTheme(parsed.theme),
     };
   } catch {
     return { ...DEFAULT_SETTINGS };

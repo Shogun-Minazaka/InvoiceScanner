@@ -39,6 +39,9 @@ interface ReviewScreenProps {
   onRegister: (finalDraft: VoucherDraft) => void;
 }
 
+const INPUT_CLASS =
+  'w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20';
+
 export function ReviewScreen({
   draft,
   uploadedDoc,
@@ -232,16 +235,16 @@ export function ReviewScreen({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700"
           >
             <ArrowLeft className="h-4 w-4" />
             Volver a subir
           </button>
           <div>
-            <h1 className="text-lg sm:text-xl font-bold text-slate-900">
+            <h1 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
               Revisar y editar productos detectados
             </h1>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Verifica el número de comprobante, IGV (18%), precios unitarios y valor de venta sugerido.
             </p>
           </div>
@@ -251,7 +254,7 @@ export function ReviewScreen({
           <button
             type="button"
             onClick={() => setShowPreview((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700"
           >
             {showPreview ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             {showPreview ? 'Ocultar comprobante' : 'Ver comprobante'}
@@ -259,18 +262,18 @@ export function ReviewScreen({
         )}
       </div>
 
-      {/* Split Layout */}
+      {/* Local OCR Info Banner */}
       {(draft.extractionEngine === 'tesseract' || draft.extractionEngine === 'pdf-text') && (
-        <div className="rounded-2xl border border-sky-200 bg-sky-50/90 px-4 py-3.5 text-xs text-sky-900 space-y-2">
+        <div className="rounded-2xl border border-sky-200 dark:border-sky-800/70 bg-sky-50/90 dark:bg-sky-950/40 px-4 py-3.5 text-xs text-sky-900 dark:text-sky-200 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-start gap-2.5">
-              <Cpu className="h-4 w-4 shrink-0 mt-0.5 text-sky-600" />
+              <Cpu className="h-4 w-4 shrink-0 mt-0.5 text-sky-600 dark:text-sky-400" />
               <div>
                 <p className="font-semibold">
                   Extraído localmente con{' '}
                   {draft.extractionEngine === 'pdf-text' ? 'PDF.js (texto nativo)' : 'Tesseract.js (OCR)'}
                 </p>
-                <p className="text-sky-800 mt-0.5">
+                <p className="text-sky-800 dark:text-sky-300/90 mt-0.5">
                   Revisa y edita el número de comprobante, cantidades, precios unitarios e IGV antes de registrar.
                 </p>
               </div>
@@ -280,7 +283,7 @@ export function ReviewScreen({
               <button
                 type="button"
                 onClick={() => setShowRawOcr((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-lg border border-sky-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-sky-800 hover:bg-sky-100"
+                className="inline-flex items-center gap-1 rounded-lg border border-sky-300 dark:border-sky-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-slate-800"
               >
                 {showRawOcr ? (
                   <>
@@ -298,13 +301,14 @@ export function ReviewScreen({
           </div>
 
           {showRawOcr && draft.rawOcrText && (
-            <pre className="max-h-48 overflow-auto rounded-xl border border-sky-200 bg-white p-3 font-mono text-[11px] leading-relaxed text-slate-700 whitespace-pre-wrap">
+            <pre className="max-h-48 overflow-auto rounded-xl border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-950 p-3 font-mono text-[11px] leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
               {draft.rawOcrText}
             </pre>
           )}
         </div>
       )}
 
+      {/* Split Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {uploadedDoc && showPreview && (
           <div className="lg:col-span-4 lg:sticky lg:top-20">
@@ -314,11 +318,11 @@ export function ReviewScreen({
 
         <div className={uploadedDoc && showPreview ? 'lg:col-span-8 space-y-5' : 'lg:col-span-12 space-y-5'}>
           {/* Voucher Header Metadata */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-slate-900">Datos del comprobante</h2>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Datos del comprobante</h2>
               {draft.isDemo && (
-                <span className="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">
+                <span className="rounded-full bg-sky-50 dark:bg-sky-950 border border-sky-200 dark:border-sky-800 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
                   Comprobante Demo
                 </span>
               )}
@@ -326,13 +330,13 @@ export function ReviewScreen({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   Tipo de comprobante
                 </label>
                 <select
                   value={draft.tipoComprobante}
                   onChange={(e) => updateHeader('tipoComprobante', e.target.value as VoucherType)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                  className={INPUT_CLASS}
                 >
                   <option value="FACTURA">Factura Electrónica</option>
                   <option value="BOLETA">Boleta de Venta</option>
@@ -342,7 +346,7 @@ export function ReviewScreen({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   N° de comprobante <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -350,30 +354,30 @@ export function ReviewScreen({
                   value={draft.numeroComprobante}
                   onChange={(e) => updateHeader('numeroComprobante', e.target.value)}
                   placeholder="Ej. F001-00012345"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono font-medium text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                  className={`${INPUT_CLASS} font-mono font-medium`}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   Fecha de registro <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="date"
                   value={draft.fechaRegistro}
                   onChange={(e) => updateHeader('fechaRegistro', e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                  className={INPUT_CLASS}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   Moneda
                 </label>
                 <select
                   value={draft.moneda}
                   onChange={(e) => updateHeader('moneda', e.target.value as CurrencyCode)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                  className={INPUT_CLASS}
                 >
                   <option value="PEN">Soles (S/ PEN)</option>
                   <option value="USD">Dólares ($ USD)</option>
@@ -381,7 +385,7 @@ export function ReviewScreen({
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-slate-600 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   Proveedor / Emisor (opcional)
                 </label>
                 <input
@@ -389,12 +393,12 @@ export function ReviewScreen({
                   value={draft.proveedor}
                   onChange={(e) => updateHeader('proveedor', e.target.value)}
                   placeholder="Razón social o tienda"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                  className={INPUT_CLASS}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   RUC proveedor (opcional)
                 </label>
                 <input
@@ -403,41 +407,41 @@ export function ReviewScreen({
                   value={draft.rucProveedor}
                   onChange={(e) => updateHeader('rucProveedor', e.target.value)}
                   placeholder="20XXXXXXXXX"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                  className={`${INPUT_CLASS} font-mono`}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                   Fecha emisión (doc.)
                 </label>
                 <input
                   type="date"
                   value={draft.fechaEmision}
                   onChange={(e) => updateHeader('fechaEmision', e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                  className={INPUT_CLASS}
                 />
               </div>
             </div>
 
             {/* IGV Price Basis Toggle */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 px-4 py-3">
               <div>
-                <p className="text-xs font-semibold text-slate-800">
+                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                   Base de precios unitarios del comprobante
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   En boletas suelen venir con IGV incluido; en facturas SUNAT suelen venir como Valor Unitario sin IGV.
                 </p>
               </div>
-              <div className="inline-flex rounded-xl bg-slate-200/80 p-1 text-xs font-semibold">
+              <div className="inline-flex rounded-xl bg-slate-200/80 dark:bg-slate-900 p-1 text-xs font-semibold">
                 <button
                   type="button"
                   onClick={() => updateHeader('preciosIncluyenIgv', true)}
                   className={`rounded-lg px-3 py-1.5 transition ${
                     draft.preciosIncluyenIgv
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Precios con IGV
@@ -447,8 +451,8 @@ export function ReviewScreen({
                   onClick={() => updateHeader('preciosIncluyenIgv', false)}
                   className={`rounded-lg px-3 py-1.5 transition ${
                     !draft.preciosIncluyenIgv
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Valores sin IGV
@@ -458,20 +462,20 @@ export function ReviewScreen({
           </section>
 
           {/* Editable Products Table */}
-          <section className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
+          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-4">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Detalle de productos ({draft.items.length})
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Edita cualquier campo directamente antes de guardar en el sistema.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                  <span className="text-xs text-slate-600">Margen global:</span>
+                <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5">
+                  <span className="text-xs text-slate-600 dark:text-slate-300">Margen global:</span>
                   <div className="relative w-16">
                     <input
                       type="number"
@@ -479,14 +483,14 @@ export function ReviewScreen({
                       max={500}
                       value={globalMargin}
                       onChange={(e) => setGlobalMargin(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-2 py-0.5 pr-5 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-0.5 pr-5 text-xs font-semibold text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none"
                     />
                     <Percent className="h-3 w-3 text-slate-400 absolute right-1.5 top-1/2 -translate-y-1/2" />
                   </div>
                   <button
                     type="button"
                     onClick={applyGlobalMarginToAll}
-                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-800"
+                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 dark:bg-sky-500 px-2.5 py-1 text-[11px] font-semibold text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400"
                     title="Recalcular el valor de venta sugerido de todos los productos con este margen"
                   >
                     <RefreshCw className="h-3 w-3" />
@@ -506,8 +510,8 @@ export function ReviewScreen({
             </div>
 
             {itemsMissingPrice > 0 && (
-              <div className="flex items-center gap-2.5 border-b border-amber-200 bg-amber-50 px-5 py-2.5 text-xs text-amber-900">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+              <div className="flex items-center gap-2.5 border-b border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/40 px-5 py-2.5 text-xs text-amber-900 dark:text-amber-200">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                 <span>
                   Hay <strong>{itemsMissingPrice}</strong> producto(s) con precio unitario en 0.00 (común en Guías de Remisión). Puedes completarlos ahora o registrarlos así.
                 </span>
@@ -517,7 +521,7 @@ export function ReviewScreen({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[780px]">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/60 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                     <th className="py-3 pl-5 pr-2">Producto</th>
                     <th className="py-3 px-2 w-24">Cant.</th>
                     <th className="py-3 px-2 w-20">Und.</th>
@@ -530,7 +534,7 @@ export function ReviewScreen({
                     <th className="py-3 pl-2 pr-4 w-10"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
                   {draft.items.map((item) => {
                     const effectiveCost = getEffectiveUnitCost(
                       item.precioUnitario,
@@ -540,14 +544,14 @@ export function ReviewScreen({
                     const showCostHint = !draft.preciosIncluyenIgv && item.afectoIgv && item.precioUnitario > 0;
 
                     return (
-                      <tr key={item.id} className="hover:bg-slate-50/60 align-top">
+                      <tr key={item.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 align-top">
                         <td className="py-2.5 pl-5 pr-2">
                           <input
                             type="text"
                             value={item.nombre}
                             onChange={(e) => updateItem(item.id, { nombre: e.target.value })}
                             placeholder="Nombre del producto"
-                            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-sm text-slate-900 dark:text-slate-100 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
                           />
                         </td>
 
@@ -562,7 +566,7 @@ export function ReviewScreen({
                                 cantidad: Math.max(0, Number(e.target.value) || 0),
                               })
                             }
-                            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm tabular-nums text-slate-900 focus:border-sky-500 focus:outline-none"
+                            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-sm tabular-nums text-slate-900 dark:text-slate-100 focus:border-sky-500 focus:outline-none"
                           />
                         </td>
 
@@ -572,7 +576,7 @@ export function ReviewScreen({
                             value={item.unidad}
                             onChange={(e) => updateItem(item.id, { unidad: e.target.value })}
                             placeholder="UND"
-                            className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs uppercase font-medium text-slate-700 focus:border-sky-500 focus:outline-none"
+                            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-1.5 text-xs uppercase font-medium text-slate-700 dark:text-slate-200 focus:border-sky-500 focus:outline-none"
                           />
                         </td>
 
@@ -582,8 +586,8 @@ export function ReviewScreen({
                             onClick={() => updateItem(item.id, { afectoIgv: !item.afectoIgv })}
                             className={`inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-semibold transition w-full ${
                               item.afectoIgv
-                                ? 'bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100'
-                                : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
+                                ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900/60'
+                                : 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/50'
                             }`}
                             title="Haz clic para alternar entre Afecto a IGV (18%) y Exonerado/Inafecto"
                           >
@@ -604,12 +608,12 @@ export function ReviewScreen({
                             }
                             className={`w-full rounded-lg border px-2.5 py-1.5 text-sm tabular-nums font-medium focus:border-sky-500 focus:outline-none ${
                               item.precioUnitario <= 0
-                                ? 'border-amber-400 bg-amber-50/70 text-amber-900'
-                                : 'border-slate-300 bg-white text-slate-900'
+                                ? 'border-amber-400 dark:border-amber-600 bg-amber-50/70 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200'
+                                : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100'
                             }`}
                           />
                           {showCostHint && (
-                            <p className="mt-1 text-[10px] text-slate-500 tabular-nums">
+                            <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
                               c/IGV: {formatCurrency(effectiveCost, draft.moneda)}
                             </p>
                           )}
@@ -625,7 +629,7 @@ export function ReviewScreen({
                                 margenPorcentaje: Number(e.target.value) || 0,
                               })
                             }
-                            className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm tabular-nums text-slate-700 focus:border-sky-500 focus:outline-none"
+                            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-1.5 text-sm tabular-nums text-slate-700 dark:text-slate-200 focus:border-sky-500 focus:outline-none"
                           />
                         </td>
 
@@ -640,10 +644,12 @@ export function ReviewScreen({
                                 valorVentaSugerido: Math.max(0, Number(e.target.value) || 0),
                               })
                             }
-                            className="w-full rounded-lg border border-emerald-300 bg-emerald-50/60 px-2.5 py-1.5 text-sm tabular-nums font-semibold text-emerald-900 focus:border-emerald-500 focus:outline-none"
+                            className="w-full rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/50 px-2.5 py-1.5 text-sm tabular-nums font-semibold text-emerald-900 dark:text-emerald-200 focus:border-emerald-500 focus:outline-none"
                           />
                           {item.valorVentaManual && (
-                            <p className="mt-0.5 text-[10px] text-emerald-700">Editado manual</p>
+                            <p className="mt-0.5 text-[10px] text-emerald-700 dark:text-emerald-400">
+                              Editado manual
+                            </p>
                           )}
                         </td>
 
@@ -651,7 +657,7 @@ export function ReviewScreen({
                           <button
                             type="button"
                             onClick={() => removeItem(item.id)}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition"
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/60 dark:hover:text-rose-400 transition"
                             title="Eliminar producto"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -665,35 +671,35 @@ export function ReviewScreen({
             </div>
 
             {/* Totals Summary Strip */}
-            <div className="border-t border-slate-200 bg-slate-50 px-5 py-4">
+            <div className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 px-5 py-4">
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 text-xs">
-                <div className="rounded-xl bg-white border border-slate-200 p-3">
-                  <span className="text-slate-500 block">Op. Gravada</span>
-                  <span className="mt-0.5 block text-sm font-semibold tabular-nums text-slate-900">
+                <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
+                  <span className="text-slate-500 dark:text-slate-400 block">Op. Gravada</span>
+                  <span className="mt-0.5 block text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
                     {formatCurrency(totals.opGravada, draft.moneda)}
                   </span>
                 </div>
-                <div className="rounded-xl bg-white border border-slate-200 p-3">
-                  <span className="text-slate-500 block">Op. Exonerada</span>
-                  <span className="mt-0.5 block text-sm font-semibold tabular-nums text-slate-900">
+                <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
+                  <span className="text-slate-500 dark:text-slate-400 block">Op. Exonerada</span>
+                  <span className="mt-0.5 block text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
                     {formatCurrency(totals.opExonerada, draft.moneda)}
                   </span>
                 </div>
-                <div className="rounded-xl bg-white border border-slate-200 p-3">
-                  <span className="text-slate-500 block">IGV (18%)</span>
-                  <span className="mt-0.5 block text-sm font-semibold tabular-nums text-sky-700">
+                <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
+                  <span className="text-slate-500 dark:text-slate-400 block">IGV (18%)</span>
+                  <span className="mt-0.5 block text-sm font-semibold tabular-nums text-sky-700 dark:text-sky-400">
                     {formatCurrency(totals.totalIgv, draft.moneda)}
                   </span>
                 </div>
-                <div className="rounded-xl bg-white border border-slate-200 p-3">
-                  <span className="text-slate-500 block">Total Compra</span>
-                  <span className="mt-0.5 block text-sm font-bold tabular-nums text-slate-900">
+                <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
+                  <span className="text-slate-500 dark:text-slate-400 block">Total Compra</span>
+                  <span className="mt-0.5 block text-sm font-bold tabular-nums text-slate-900 dark:text-white">
                     {formatCurrency(totals.totalCompra, draft.moneda)}
                   </span>
                 </div>
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
-                  <span className="text-emerald-700 block">Venta Sugerida</span>
-                  <span className="mt-0.5 block text-sm font-bold tabular-nums text-emerald-900">
+                <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 p-3">
+                  <span className="text-emerald-700 dark:text-emerald-300 block">Venta Sugerida</span>
+                  <span className="mt-0.5 block text-sm font-bold tabular-nums text-emerald-900 dark:text-emerald-200">
                     {formatCurrency(totals.totalVentaSugerida, draft.moneda)}
                   </span>
                 </div>
@@ -708,16 +714,16 @@ export function ReviewScreen({
           </section>
 
           {validationError && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
+            <div className="rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/60 px-4 py-3 text-xs font-medium text-rose-800 dark:text-rose-200">
               {validationError}
             </div>
           )}
 
           {/* Confirm CTA */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-xs">
-            <div className="text-xs text-slate-600">
-              Se registrarán <strong>{draft.items.length}</strong> producto(s) ({totals.totalUnits} unid.) bajo el comprobante{' '}
-              <span className="font-mono font-semibold text-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-4 shadow-xs">
+            <div className="text-xs text-slate-600 dark:text-slate-400">
+              Se registrarán <strong className="text-slate-900 dark:text-white">{draft.items.length}</strong> producto(s) ({totals.totalUnits} unid.) bajo el comprobante{' '}
+              <span className="font-mono font-semibold text-slate-900 dark:text-white">
                 {draft.numeroComprobante || 'S/N'}
               </span>
               .

@@ -6,11 +6,22 @@
     <title>ComproScan Perú — Escáner de Comprobantes SUNAT</title>
     <meta
       name="description"
-      content="Escanea facturas, boletas y guías de remisión de Perú desde imagen o PDF, edita productos con IGV y valor de venta sugerido, y regístralos con exportación a Excel y CSV."
+      content="Escanea facturas, boletas y guías de remisión de Perú desde imagen o PDF con Tesseract.js, edita productos con IGV y valor de venta sugerido, y regístralos con exportación a Excel y CSV."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('comproscan_peru_settings_v1');
+          var theme = raw ? JSON.parse(raw).theme : 'system';
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = theme === 'dark' || ((!theme || theme === 'system') && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased">
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

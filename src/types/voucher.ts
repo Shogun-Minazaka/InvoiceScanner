@@ -39,8 +39,11 @@ export interface RegisteredVoucher extends VoucherDraft {
   registeredAtIso: string;
 }
 
+export type ThemeMode = 'light' | 'dark' | 'system';
+
 export interface AppSettings {
   defaultMarginPercent: number;
+  theme: ThemeMode;
 }
 
 export interface UploadedDocument {
