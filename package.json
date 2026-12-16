@@ -10,7 +10,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@google/genai": "^3.11.0",
     "lucide-react": "^1.93.0",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",

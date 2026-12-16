@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   ClipboardList,
-  KeyRound,
   ScanLine,
-  Settings,
+  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import type {
@@ -20,7 +19,6 @@ import {
   saveSettings,
 } from './services/storageService';
 import { buildDemoUploadedDocument, type DemoVoucherPreset } from './services/demoData';
-import { extractVoucherFromDocument } from './services/geminiService';
 import { extractVoucherWithTesseract } from './services/tesseractService';
 import { getTodayIsoDate } from './utils/pricing';
 import { UploadScreen } from './components/UploadScreen';
@@ -49,7 +47,6 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  // Revoke object URLs when replacing or unmounting uploaded documents
   const replaceSelectedDoc = (next: UploadedDocument | null) => {
     if (selectedDoc && !selectedDoc.isDemo && selectedDoc.previewUrl.startsWith('blob:')) {
       URL.revokeObjectURL(selectedDoc.previewUrl);
@@ -61,37 +58,10 @@ export default function App() {
   const handleSaveSettings = (next: AppSettings) => {
     setSettings(next);
     saveSettings(next);
-    setToast('Configuración guardada correctamente.');
+    setToast(`Margen sugerido por defecto actualizado a +${next.defaultMarginPercent}%.`);
   };
 
   const handleScanDocument = async (doc: UploadedDocument) => {
-    setIsScanning(true);
-    setScanError(null);
-    setScanProgress('Iniciando análisis del comprobante...');
-    try {
-      const extractedDraft = await extractVoucherFromDocument(doc, settings, (msg) =>
-        setScanProgress(msg),
-      );
-      setDraft(extractedDraft);
-      setView('review');
-      if (extractedDraft.fallbackReason) {
-        setToast(
-          `${extractedDraft.fallbackReason}: se completó automáticamente con respaldo local (${
-            extractedDraft.extractionEngine === 'pdf-text' ? 'PDF nativo' : 'Tesseract.js'
-          }).`,
-        );
-      }
-    } catch (err) {
-      setScanError(
-        err instanceof Error ? err.message : 'Ocurrió un error al analizar el comprobante.',
-      );
-    } finally {
-      setIsScanning(false);
-      setScanProgress(null);
-    }
-  };
-
-  const handleScanWithTesseract = async (doc: UploadedDocument) => {
     setIsScanning(true);
     setScanError(null);
     setScanProgress('Iniciando OCR local con Tesseract.js...');
@@ -105,7 +75,7 @@ export default function App() {
       setView('review');
     } catch (err) {
       setScanError(
-        err instanceof Error ? err.message : 'No se pudo completar el OCR local con Tesseract.js.',
+        err instanceof Error ? err.message : 'No se pudo completar el escaneo con Tesseract.js.',
       );
     } finally {
       setIsScanning(false);
@@ -183,8 +153,6 @@ export default function App() {
     setToast('Se limpió el historial local de registros.');
   };
 
-  const hasApiKey = settings.geminiApiKey.trim().length > 0;
-
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Top Navbar */}
@@ -203,7 +171,7 @@ export default function App() {
                 ComproScan Perú
               </div>
               <div className="text-[11px] text-slate-500 leading-tight">
-                Escáner SUNAT · MVP
+                OCR Local · Tesseract.js
               </div>
             </div>
           </button>
@@ -247,21 +215,11 @@ export default function App() {
           <button
             type="button"
             onClick={() => setSettingsOpen(true)}
-            className={`inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-              hasApiKey
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
-            }`}
-            title="Configurar Gemini API Key y margen por defecto"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+            title="Configurar margen de ganancia sugerido"
           >
-            {hasApiKey ? (
-              <KeyRound className="h-3.5 w-3.5 text-emerald-600" />
-            ) : (
-              <Settings className="h-3.5 w-3.5 text-amber-600" />
-            )}
-            <span className="hidden md:inline">
-              {hasApiKey ? 'Gemini listo' : 'Configurar API Key'}
-            </span>
+            <SlidersHorizontal className="h-3.5 w-3.5 text-sky-600" />
+            <span className="hidden md:inline">Margen +{settings.defaultMarginPercent}%</span>
           </button>
         </div>
       </header>
@@ -289,17 +247,14 @@ export default function App() {
       <main className="flex-1 mx-auto max-w-7xl w-full px-4 sm:px-6 py-6 sm:py-8">
         {view === 'upload' && (
           <UploadScreen
-            hasApiKey={hasApiKey}
             selectedDoc={selectedDoc}
             isScanning={isScanning}
             scanProgress={scanProgress}
             scanError={scanError}
             onSelectDocument={replaceSelectedDoc}
             onScanDocument={handleScanDocument}
-            onScanWithTesseract={handleScanWithTesseract}
             onSelectDemo={handleSelectDemo}
             onStartManual={handleStartManual}
-            onOpenSettings={() => setSettingsOpen(true)}
           />
         )}
 
@@ -333,11 +288,11 @@ export default function App() {
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-        ComproScan Perú · MVP para GitHub Pages · Datos almacenados localmente en tu navegador
+        ComproScan Perú · OCR Local con Tesseract.js y PDF.js · Datos almacenados localmente en tu navegador
       </footer>
 
       <SettingsModal
-        key={`${settingsOpen}-${settings.geminiApiKey}-${settings.geminiModel}-${settings.defaultMarginPercent}`}
+        key={`${settingsOpen}-${settings.defaultMarginPercent}`}
         isOpen={settingsOpen}
         settings={settings}
         onClose={() => setSettingsOpen(false)}

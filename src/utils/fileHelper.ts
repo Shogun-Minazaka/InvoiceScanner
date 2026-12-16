@@ -1,6 +1,6 @@
 import type { UploadedDocument } from '../types/voucher';
 
-const MAX_INLINE_BYTES = 18 * 1024 * 1024; // 18 MB safe limit for Gemini inline upload
+const MAX_FILE_BYTES = 18 * 1024 * 1024; // 18 MB safe limit for in-browser OCR
 
 function fileToBase64(file: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -84,7 +84,7 @@ export async function prepareUploadedDocument(file: File): Promise<UploadedDocum
     mimeType = compressed.mimeType;
   }
 
-  if (processedBlob.size > MAX_INLINE_BYTES) {
+  if (processedBlob.size > MAX_FILE_BYTES) {
     throw new Error('El archivo excede el límite de 18 MB. Comprime el PDF o usa una foto más ligera.');
   }
 

@@ -159,7 +159,7 @@ export function DocumentPreview({ document: doc, compact = false }: DocumentPrev
               <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800 max-w-sm text-center">
                 {pdfError}
                 <p className="mt-1 text-amber-700">
-                  El PDF igualmente podrá ser enviado a Gemini para su lectura.
+                  Puedes intentar escanear el PDF o ingresar los datos manualmente.
                 </p>
               </div>
             ) : (

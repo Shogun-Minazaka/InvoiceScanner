@@ -267,22 +267,11 @@ export function ReviewScreen({
               <Cpu className="h-4 w-4 shrink-0 mt-0.5 text-sky-600" />
               <div>
                 <p className="font-semibold">
-                  {draft.fallbackReason
-                    ? `Respaldo automático activado (${
-                        draft.extractionEngine === 'pdf-text'
-                          ? 'Texto nativo PDF'
-                          : 'OCR local Tesseract.js'
-                      })`
-                    : `Extraído localmente con ${
-                        draft.extractionEngine === 'pdf-text'
-                          ? 'Texto nativo PDF'
-                          : 'Tesseract.js'
-                      }`}
+                  Extraído localmente con{' '}
+                  {draft.extractionEngine === 'pdf-text' ? 'PDF.js (texto nativo)' : 'Tesseract.js (OCR)'}
                 </p>
                 <p className="text-sky-800 mt-0.5">
-                  {draft.fallbackReason
-                    ? `${draft.fallbackReason}. Se procesó el comprobante localmente en tu navegador; revisa y ajusta las filas si es necesario.`
-                    : 'Revisa el número de comprobante, cantidades, precios unitarios e IGV antes de registrar.'}
+                  Revisa y edita el número de comprobante, cantidades, precios unitarios e IGV antes de registrar.
                 </p>
               </div>
             </div>

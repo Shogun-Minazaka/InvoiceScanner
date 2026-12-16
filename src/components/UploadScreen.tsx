@@ -5,10 +5,9 @@ import {
   Cpu,
   FileImage,
   FileText,
-  KeyRound,
   Loader2,
   PenLine,
-  Sparkles,
+  ScanLine,
   Upload,
 } from 'lucide-react';
 import type { UploadedDocument } from '../types/voucher';
@@ -17,31 +16,25 @@ import { prepareUploadedDocument } from '../utils/fileHelper';
 import { DocumentPreview } from './DocumentPreview';
 
 interface UploadScreenProps {
-  hasApiKey: boolean;
   selectedDoc: UploadedDocument | null;
   isScanning: boolean;
   scanProgress: string | null;
   scanError: string | null;
   onSelectDocument: (doc: UploadedDocument | null) => void;
   onScanDocument: (doc: UploadedDocument) => void;
-  onScanWithTesseract: (doc: UploadedDocument) => void;
   onSelectDemo: (preset: DemoVoucherPreset) => void;
   onStartManual: (doc: UploadedDocument | null) => void;
-  onOpenSettings: () => void;
 }
 
 export function UploadScreen({
-  hasApiKey,
   selectedDoc,
   isScanning,
   scanProgress,
   scanError,
   onSelectDocument,
   onScanDocument,
-  onScanWithTesseract,
   onSelectDemo,
   onStartManual,
-  onOpenSettings,
 }: UploadScreenProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const cameraInputRef = useRef<HTMLInputElement | null>(null);
@@ -78,14 +71,14 @@ export function UploadScreen({
       <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 p-6 sm:p-8 text-white shadow-sm">
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-sky-200 mb-3">
-            <Sparkles className="h-3.5 w-3.5" />
-            Facturas · Boletas · Guías de Remisión (SUNAT Perú)
+            <Cpu className="h-3.5 w-3.5" />
+            Facturas · Boletas · Guías (Perú) · OCR Local con Tesseract.js
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Escanea tus comprobantes y registra productos en segundos
+            Escanea tus comprobantes y registra productos 100% en tu navegador
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-300">
-            Sube una foto o PDF del comprobante. Detectamos automáticamente el número, productos, cantidades, IGV (18%) y sugerimos el valor de venta para que los revises antes de registrar.
+            Sube una imagen o PDF del comprobante. Leemos el texto localmente con Tesseract.js y PDF.js para detectar número de comprobante, productos, cantidades, IGV (18%) y sugerir el valor de venta antes de registrar.
           </p>
         </div>
 
@@ -128,7 +121,7 @@ export function UploadScreen({
               Subir comprobante (Imagen o PDF)
             </h2>
             <p className="text-xs text-slate-500 mb-4">
-              Formatos admitidos: JPG, PNG, WebP y PDF (hasta 18 MB).
+              Formatos admitidos: JPG, PNG, WebP y PDF (procesamiento 100% local sin API Keys).
             </p>
 
             <input
@@ -229,49 +222,6 @@ export function UploadScreen({
 
                 <DocumentPreview document={selectedDoc} compact />
 
-                {!hasApiKey && !selectedDoc.isDemo && (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
-                    <div className="flex items-start gap-2.5">
-                      <KeyRound className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
-                      <div className="space-y-2">
-                        <p className="font-semibold">
-                          Falta configurar tu Gemini API Key (gratuita)
-                        </p>
-                        <p className="text-amber-800">
-                          Para que la IA extraiga automáticamente los productos de este comprobante, agrega tu clave gratuita de Google AI Studio. También puedes continuar con carga manual usando esta vista previa.
-                        </p>
-                        <div className="flex flex-wrap gap-2 pt-1">
-                          <button
-                            type="button"
-                            onClick={onOpenSettings}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700"
-                          >
-                            <KeyRound className="h-3.5 w-3.5" />
-                            Configurar API Key
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => onScanWithTesseract(selectedDoc)}
-                            disabled={isScanning}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
-                          >
-                            <Cpu className="h-3.5 w-3.5" />
-                            Escanear con OCR local (Tesseract.js)
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => onStartManual(selectedDoc)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
-                          >
-                            <PenLine className="h-3.5 w-3.5" />
-                            Llenar manualmente
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <button
                     type="button"
@@ -283,25 +233,15 @@ export function UploadScreen({
                       <>
                         <Loader2 className="h-4 w-4 animate-spin shrink-0" />
                         <span className="truncate">
-                          {scanProgress || 'Analizando comprobante...'}
+                          {scanProgress || 'Escaneando con Tesseract.js...'}
                         </span>
                       </>
                     ) : (
                       <>
-                        <Sparkles className="h-4 w-4 shrink-0" />
-                        Escanear con Gemini (respaldo Tesseract)
+                        <ScanLine className="h-4 w-4 shrink-0" />
+                        Escanear con Tesseract.js
                       </>
                     )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onScanWithTesseract(selectedDoc)}
-                    disabled={isScanning}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 px-4 py-3 text-sm font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50 transition"
-                    title="Ejecutar OCR directamente en el navegador con Tesseract.js"
-                  >
-                    <Cpu className="h-4 w-4" />
-                    Tesseract.js
                   </button>
                   <button
                     type="button"
@@ -333,7 +273,7 @@ export function UploadScreen({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
             <div className="flex items-center justify-between gap-2 mb-1">
               <h2 className="text-base font-semibold text-slate-900">
-                Modo Demo (Sin API Key)
+                Ejemplos rápidos (Modo Demo)
               </h2>
               <span className="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">
                 3 ejemplos Perú

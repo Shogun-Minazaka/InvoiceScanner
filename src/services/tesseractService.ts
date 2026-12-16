@@ -9,7 +9,8 @@ import type {
   VoucherType,
 } from '../types/voucher';
 import { round2 } from '../utils/pricing';
-import { buildDraftFromExtraction } from './geminiService';
+import { buildDraftFromExtraction } from '../utils/draftBuilder';
+import { DEMO_VOUCHERS } from './demoData';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -426,7 +427,7 @@ export function parsePeruvianVoucherText(rawText: string): ExtractionResult {
     notas:
       items.length === 0
         ? 'OCR local completado, pero no se identificaron filas de productos automáticamente. Usa el texto OCR o la vista previa para completar los productos.'
-        : 'Extraído con respaldo local (Tesseract.js). Verifica cantidades, precios e IGV antes de registrar.',
+        : 'Extraído con Tesseract.js en tu navegador. Verifica cantidades, precios e IGV antes de registrar.',
     items,
   };
 }
@@ -532,8 +533,18 @@ export async function extractVoucherWithTesseract(
   doc: UploadedDocument,
   defaultMarginPercent: number,
   onProgress?: ScanProgressCallback,
-  fallbackReason?: string,
 ): Promise<VoucherDraft> {
+  if (doc.isDemo && doc.demoId) {
+    const preset = DEMO_VOUCHERS.find((p) => p.id === doc.demoId);
+    if (!preset) {
+      throw new Error('No se encontró el comprobante de demostración seleccionado.');
+    }
+    onProgress?.('Cargando comprobante de demostración...');
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    const demoDraft = buildDraftFromExtraction(preset.extraction, doc, defaultMarginPercent);
+    return { ...demoDraft, extractionEngine: 'demo' };
+  }
+
   let rawText = '';
   let engine: ExtractionEngine = 'tesseract';
 
@@ -560,7 +571,6 @@ export async function extractVoucherWithTesseract(
   return {
     ...draft,
     extractionEngine: engine,
-    fallbackReason,
     rawOcrText: rawText,
   };
 }

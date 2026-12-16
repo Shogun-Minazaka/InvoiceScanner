@@ -4,8 +4,6 @@ const SETTINGS_KEY = 'comproscan_peru_settings_v1';
 const VOUCHERS_KEY = 'comproscan_peru_vouchers_v1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  geminiApiKey: '',
-  geminiModel: 'gemini-4-hydrogen',
   defaultMarginPercent: 30,
 };
 
@@ -15,11 +13,6 @@ export function loadSettings(): AppSettings {
     if (!raw) return { ...DEFAULT_SETTINGS };
     const parsed = JSON.parse(raw) as Partial<AppSettings>;
     return {
-      geminiApiKey: typeof parsed.geminiApiKey === 'string' ? parsed.geminiApiKey : '',
-      geminiModel:
-        parsed.geminiModel === 'gemini-3.5-flash-lite'
-          ? 'gemini-3.5-flash-lite'
-          : 'gemini-4-hydrogen',
       defaultMarginPercent:
         typeof parsed.defaultMarginPercent === 'number' && Number.isFinite(parsed.defaultMarginPercent)
           ? parsed.defaultMarginPercent

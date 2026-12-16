@@ -14,7 +14,7 @@ export interface ProductItem {
   valorVentaManual: boolean;
 }
 
-export type ExtractionEngine = 'gemini' | 'tesseract' | 'pdf-text' | 'demo' | 'manual';
+export type ExtractionEngine = 'tesseract' | 'pdf-text' | 'demo' | 'manual';
 
 export interface VoucherDraft {
   tipoComprobante: VoucherType;
@@ -31,7 +31,6 @@ export interface VoucherDraft {
   sourceMimeType: string;
   isDemo?: boolean;
   extractionEngine?: ExtractionEngine;
-  fallbackReason?: string;
   rawOcrText?: string;
 }
 
@@ -41,8 +40,6 @@ export interface RegisteredVoucher extends VoucherDraft {
 }
 
 export interface AppSettings {
-  geminiApiKey: string;
-  geminiModel: 'gemini-4-hydrogen' | 'gemini-3.5-flash-lite';
   defaultMarginPercent: number;
 }
 
